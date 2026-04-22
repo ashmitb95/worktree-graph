@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "worktree-graph"
+version = "0.1.0"
+description = "Worktree-native knowledge graphs with semantic diffing. Build, store, and compare code knowledge graphs across git worktrees."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Ashmit Biswas", email = "ashmitbbiswas@gmail.com" },
+]
+keywords = ["git", "worktree", "knowledge-graph", "ast", "code-analysis", "diff"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = [
+    "networkx>=2.7",
+    "tree-sitter>=0.21",
+    "tree-sitter-python>=0.21",
+    "tree-sitter-javascript>=0.21",
+    "tree-sitter-typescript>=0.21",
+]
+
+[project.optional-dependencies]
+all-languages = [
+    "tree-sitter-java>=0.21",
+    "tree-sitter-c>=0.21",
+    "tree-sitter-cpp>=0.21",
+    "tree-sitter-ruby>=0.21",
+    "tree-sitter-c-sharp>=0.21",
+    "tree-sitter-kotlin>=0.21",
+    "tree-sitter-scala>=0.21",
+    "tree-sitter-php>=0.21",
+    "tree-sitter-lua>=0.21",
+    "tree-sitter-swift>=0.21",
+    "tree-sitter-julia>=0.21",
+    "tree-sitter-verilog>=0.21",
+]
+community = [
+    "graspologic>=3.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+wt-graph = "worktree_graph.cli.main:main"
+
+[project.urls]
+Homepage = "https://github.com/ashmitbbiswas/worktree-graph"
+Repository = "https://github.com/ashmitbbiswas/worktree-graph"
+Issues = "https://github.com/ashmitbbiswas/worktree-graph/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/worktree_graph"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
